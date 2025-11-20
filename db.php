@@ -55,9 +55,33 @@ class db{
        }
        
     }
+
+    // Select Data
+    public function select(){
+        $sql="SELECT* FROM category";
+        $data=mysqli_query($this->conn,$sql);
+        $row=mysqli_fetch_array($data);
+        echo $row['category_name'];
+    }
+
+    //Delete
+    public function delete(){
+       $sql= "DELETE FROM category 
+            WHERE category_id=2 ";
+        
+       if( mysqli_query($this->conn,$sql)== TRUE){
+            echo "Data Deleted";
+       }
+       else{
+        echo mysqli_error($this->conn);
+       }
+    }
 }
 
 $database=new db('localhost','root','','store_db');
 // $database->insert('furniture',2);
-$database->update();
+// $database->update();
+// $database->select();
+ $database->delete();
+
 ?>
