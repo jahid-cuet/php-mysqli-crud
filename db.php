@@ -39,8 +39,25 @@ class db{
     }
 
     
+    // Update Data
+
+    public function update(){
+      $sql= "UPDATE category SET 
+            category_name='Electronics', 
+            category_id= 3 
+            WHERE category_id=1 ";
+        
+       if( mysqli_query($this->conn,$sql)== TRUE){
+            echo "Data Updated";
+       }
+       else{
+        echo mysqli_error($this->conn);
+       }
+       
+    }
 }
 
 $database=new db('localhost','root','','store_db');
-$database->insert('furniture',2);
+// $database->insert('furniture',2);
+$database->update();
 ?>
